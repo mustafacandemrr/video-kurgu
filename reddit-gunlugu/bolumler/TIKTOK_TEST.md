@@ -46,3 +46,6 @@ Hipotez olarak oku: tek videonun sonucu karar için yetmez; aynı değişkeni en
 | 2026-11-30 | 1 Çip | arka plan | karışık | | | | | | | | |
 | 2026-11-30 | 2 Çip | arka plan | bakım + temizlik | | | | | | | | |
 | 2026-11-30 | 3 Çip | arka plan | renkli hızlı kesim | | | | | | | | |
+| 2026-12-01 | 1 Mezar | arka plan | karışık | | | | | | | | |
+| 2026-12-01 | 2 Mezar | arka plan | el sanatı + ahşap | | | | | | | | |
+| 2026-12-01 | 3 Mezar | arka plan | renkli hızlı kesim | | | | | | | | |
