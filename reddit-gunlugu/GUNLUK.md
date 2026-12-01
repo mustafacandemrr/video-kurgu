@@ -358,7 +358,7 @@ YouTube: @sultanreddit, @zenginreddit, @emirreddit (Emir YouTube'a İngilizce ba
   18. ✅ (27.11) Sultan YT 12 B — "Mezun olduktan sonra yengem hamile kaldı ve ağabeyim, annemle babamı beni evden atmaya…"
   19. ✅ (01.12) Sultan YT 18 B — "Doğum günümden her zaman korkmuştum. Her yıl o günde, annemin mezarının başında…"
   20. Sultan YT 21 B — "Annem, bakılmak için doğmuş kadınlardan biridir ve ben küçükken bile bununla gurur duyardı…"
-  21. Emir YT 35 B — "İş arkadaşım lüks arabadan indiğimi gördü…" (Madison kurulumu yukarıda)
+  21. ✅ (02.12) Emir YT 35 B — "İş arkadaşım lüks arabadan indiğimi gördü…" (Madison kurulumu yukarıda)
 
 ### TikTok kapanışı (14 Kasım 2026)
 Emir kapanışta izleyiciye "paylaş seçeneğine" bastırıyor (paylaşım TikTok'ta en güçlü sinyal). Bizim kapanış

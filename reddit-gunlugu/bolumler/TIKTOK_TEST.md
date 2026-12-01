@@ -49,3 +49,6 @@ Hipotez olarak oku: tek videonun sonucu karar için yetmez; aynı değişkeni en
 | 2026-12-01 | 1 Mezar | arka plan | karışık | | | | | | | | |
 | 2026-12-01 | 2 Mezar | arka plan | el sanatı + ahşap | | | | | | | | |
 | 2026-12-01 | 3 Mezar | arka plan | renkli hızlı kesim | | | | | | | | |
+| 2026-12-02 | 1 Araba | arka plan | karışık | | | | | | | | |
+| 2026-12-02 | 2 Araba | arka plan | metal + temizlik | | | | | | | | |
+| 2026-12-02 | 3 Araba | arka plan | renkli hızlı kesim | | | | | | | | |
