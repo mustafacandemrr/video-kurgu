@@ -145,7 +145,29 @@ Sırayla döndür. Not: iki TikTok farklı saatlerde paylaşıldığı için saa
 farklı günlerde karşılaştır. Sonuçları `bolumler/TIKTOK_TEST.md` tablosuna kullanıcı doldurur (ilk 3 sn tutma, ort.
 izleme, %izlenme, tamamlama, profil ziyareti, yeni takipçi, YouTube'a giden). Kazanan ayar bir sonraki haftanın kontrolü olur.
 
-### ⏰ TESLİM SAATİ (26 Kasım 2026, kullanıcı kararı — en güncel kural)
+### 📈 2 ARALIK DÜZENİ (kullanıcı isteği + YouTube Studio verisi) — HER BÖLÜMDE UYGULA
+Sorun: videolar birkaç yüz–birkaç bin izleniyor. YouTube Studio analizi: beyaz kartlı kapak %5-8 CTR; sade kapak
+(Minecraft + büyük logo + 1-3 kelime) %15-40 CTR. Sabit görüntü + beyaz kart izlenme süresini düşürüyor.
+
+1. **Kapak (Tarz 2):** bölüm klasörüne `kapak.txt` yaz: 1-3 kelime, BAŞLIĞI TEKRAR ETMEZ, duyguyu/şoku verir
+   (ör. "20 MİLYON?!", "BENİM ADIM?!", "PİŞMAN OLDU"). `uret.py youtube` bunu görünce `kart.kapak_sade` ile
+   canlı Minecraft + ortada büyük logo + sarı/siyah konturlu söz yapar. `kapak.txt` yoksa eski beyaz kartlı kapak çıkar.
+2. **YouTube videosu:** beyaz kart sadece giriş (hook) paragrafında; sonra tam ekran, yavaşça kayan Minecraft
+   arka planı (%38 karartma) + ortada büyük beyaz, kalın siyah konturlu altyazı, okunan kelime sarı. Köşede RG logosu yok.
+3. **Logo:** `girdi/maskot.png` (kullanıcının turuncu-siyah maskot logosu) varsa kart/kapakta o kullanılır; yoksa RG.
+   TikTok'ta köşe logosu kaldırıldı (`KOSE_LOGO_YOK = True`).
+4. **Başlık formülleri** (kanalın kendi verisi):
+   - A "Küçümseme + gizli gerçek" (en uzun izlenme): "Karım Boşanırken 'Hiçbir Şey Olamadın' Dedi. Yılda 20 Milyon Kazandığımı Bilmiyordu…"
+   - B "Çarpıcı replik + ani kırılma" (en yüksek CTR): "Babam 'Bu Yıl Hediye Yok' Dedi, Kardeşim iPhone Açtı… Parası Benim Kartımdan Çekilmiş"
+   - C "Sıradan an + tuhaf ipucu": "Sevgilim Öğle Yemeğinin Fotoğrafını Attı. Tabağın Altındaki Örtüyü Tanıdım…"
+   Kurallar: ilişki kelimesi (Karım, Babam, Kız Arkadaşım…) ilk 2-3 kelimede; iki kısa cümle + "…"; sonu söyleme;
+   "| Reddit Hikayeleri" gibi ek yok; başlığın vaadi videonun ilk 30-45 sn'sinde hissedilmeli (hook paragrafı).
+5. **Açıklamalar** (`araclar/metadata_sablon.py`, /tmp/claude-0/plan_yeni.py ile aynı):
+   - YouTube açıklaması özetle başlar; en üstte "TikTok'tan geldiysen…" satırı YOK. Bölümler: "00:00 Hikaye başlıyor", "MM:SS 2. bölüm".
+   - TikTok açıklaması tamamen küçük harf; kanal adı "redditgunluguplus". Sabitlenmiş yorum da öyle.
+   - P sözlüğüne `kapak="…"` alanı ekle (metadata'da kapak sözü görünür).
+
+ (26 Kasım 2026, kullanıcı kararı — en güncel kural)
 Kullanıcı: "Bundan sonra yeni video yapacaksın. Akşam 8-9 arasında yeni yapılmış videoyu vereceksin, ben akşamdan gece
 yüklemeye bırakacağım. Eski videoları karşıma çıkarma."
 - Görev her gün **18:58 (Türkiye)** çalışır; teslim **20:00-21:00** arası. Klasör tarihi = yarının tarihi (yayın günü).

@@ -117,6 +117,29 @@ def kapak(baslik, logo, arka, cikti, W=1280, H=720):
     return cikti
 
 
+def kapak_sade(soz, logo, arka, cikti, W=1280, H=720):
+    """YouTube kapağı, Tarz 2 (2 Aralık, YouTube Studio verisi: bu tarz %15-40 CTR, beyaz kart %5-8):
+    canlı Minecraft arka planı (bulanık değil) + ortada büyük logo + altında 1-3 kelimelik vurucu söz.
+    Söz başlığı tekrar etmez; duyguyu/şoku verir (ör. "20 MİLYON?!")."""
+    bg = Image.open(arka).convert("RGB")
+    oran = max(W / bg.width, H / bg.height)
+    bg = bg.resize((round(bg.width * oran), round(bg.height * oran)), Image.LANCZOS)
+    bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H)).convert("RGBA")
+    bg.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 60)))     # hafif karartma, yazı okunsun
+    cap = round(H * 0.46)
+    bg.alpha_composite(_avatar(logo, cap), ((W - cap) // 2, round(H * 0.06)))
+    d = ImageDraw.Draw(bg)
+    soz = tr_buyuk(soz.strip())
+    f, satirlar, boyut = _sigdir(soz, d, W * 0.92, H * 0.36, 170, 70, 1.0)
+    y = H * 0.58 + (H * 0.38 - len(satirlar) * boyut) / 2
+    for st in satirlar:
+        w = d.textlength(st, font=f)
+        d.text(((W - w) / 2, y), st, font=f, fill=(255, 214, 0), stroke_width=max(6, boyut // 11), stroke_fill="black")
+        y += boyut
+    bg.convert("RGB").save(cikti, quality=95)
+    return cikti
+
+
 def abone_animasyonu(cikti, W=1920, H=1080, sure=4.0, fps=30):
     """Ortada beliren 'ABONE OL' butonu; imleç tıklar, 'ABONE OLUNDU ✓' olur. Alfa kanallı .mov."""
     if os.path.exists(cikti):

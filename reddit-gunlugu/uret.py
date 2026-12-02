@@ -227,7 +227,8 @@ def ts(s):
     return f"{int(s // 3600)}:{int(s % 3600 // 60):02d}:{s % 60:05.2f}"
 
 
-def ass_yaz(kelimeler, yol, W, H, boyut, metin_y, sinir=None, tek_kelime=False, kart=False, vurgu=None, grup=False):
+def ass_yaz(kelimeler, yol, W, H, boyut, metin_y, sinir=None, tek_kelime=False, kart=False, vurgu=None, grup=False,
+            kalin=False, baslangic=0.0):
     """Grup ekranda dururken o an okunan kelime turkuaz yanar."""
     sat = [f"""[Script Info]
 ScriptType: v4.00+
@@ -237,7 +238,7 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Ana,{FONT},{boyut},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,{max(4, boyut // 11)},2,5,{W // 12},{W // 12},0,1
+Style: Ana,{FONT},{boyut},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,{max(4, boyut // (7 if kalin else 11))},{4 if kalin else 2},5,{W // 12},{W // 12},0,1
 Style: Kart,{FONT},{boyut},&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,1,0,1,0,0,5,{W // 12},{W // 12},0,1
 Style: Kirmizi,{FONT},{boyut},{KIRMIZI},{KIRMIZI},&H00000000,&H80000000,0,0,0,0,100,100,1,0,1,{max(3, boyut // 16)},3,5,{W // 20},{W // 20},0,1
 
@@ -274,7 +275,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
         for wi, w in enumerate(g):
             bas = w[0]
             bit = g[wi + 1][0] if wi + 1 < len(g) else g_son
-            if sinir and bas >= sinir:
+            if (sinir and bas >= sinir) or bas < baslangic:
                 continue
             parcalar = []
             for wj, w2 in enumerate(g):
@@ -282,7 +283,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
                 if kart:   # beyaz kart üstünde: siyah yazı, okunan kelime kırmızı
                     parcalar.append(f"{{\\c{KIRMIZI}}}{t}{{\\c&H00000000&}}" if wj == wi else t)
                 else:
-                    parcalar.append(f"{{\\c{TURKUAZ}}}{t}{{\\c&H00FFFFFF&}}" if wj == wi else t)
+                    renk = SARI if kalin else TURKUAZ
+                    parcalar.append(f"{{\\c{renk}}}{t}{{\\c&H00FFFFFF&}}" if wj == wi else t)
             stil = "Kart" if kart else "Ana"
             sat.append(f"Dialogue: 0,{ts(bas)},{ts(bit)},{stil},,0,0,0,,{{\\pos({W // 2},{metin_y})}}" + " ".join(parcalar))
     open(yol, "w", encoding="utf-8").write("\n".join(sat) + "\n")
@@ -503,15 +505,34 @@ def tiktok_arka_plan(klasor, cikti):
 
 
 # ------------------------------------------------------------ VİDEO ----
+def youtube_hareketli_arka_plan(resim, cikti, W=1920, H=1080, sure=60):
+    """2 Aralık: sabit görünüm yerine yavaş, kesintisiz kayan Minecraft manzarası + koyu katman.
+    Görüntü 1.4x büyütülür; kamera kosinüsle sağa-sola ve hafif yukarı-aşağı kayar (60 sn'de bir döngü, dikişsiz)."""
+    if os.path.exists(cikti):
+        return cikti
+    n = sure * FPS
+    bw, bh = round(W * 1.4), round(H * 1.4)
+    x = f"({bw - W}/2)*(1-cos(2*PI*n/{n}))"
+    y = f"({bh - H}/2)*(1-cos(4*PI*n/{n}))/2+{(bh - H) // 4}"
+    calistir(["ffmpeg", "-nostdin", "-v", "error", "-y", "-loop", "1", "-i", resim, "-vf",
+              f"scale={bw}:{bh}:force_original_aspect_ratio=increase,crop={bw}:{bh},"
+              f"crop={W}:{H}:x='{x}':y='{y}',drawbox=c=black@0.38:t=fill,format=yuv420p",
+              "-frames:v", str(n), "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "20", cikti])
+    return cikti
+
+
 def video_yap(arka, mp3, ass, logo, cikti, W, H, logo_y, sure=None, kose_logo=False):
     """Arka planı döngüler; logo ve ASS altyazıyı gömer; sesi ekler."""
     toplam = sure if sure else sure_olc(mp3) + 0.6
     logo_w = round(W * (0.09 if kose_logo else 0.18))
     konum = f"x=W-w-{W // 25}:y=H-h-{H // 9}" if kose_logo else f"x=(W-w)/2:y={logo_y}-h/2"
-    fc = (f"[0:v]scale={W}:{H},setsar=1[bg];"
-          f"[2:v]scale={logo_w}:-1[lg];"
-          f"[bg][lg]overlay={konum}[v1];"
-          f"[v1]ass='{ass}':fontsdir='{FONT_DIR}'[v]")
+    if KOSE_LOGO_YOK:   # 2 Aralık: köşedeki RG logosu kaldırıldı
+        fc = f"[0:v]scale={W}:{H},setsar=1[v1];[v1]ass='{ass}':fontsdir='{FONT_DIR}'[v]"
+    else:
+        fc = (f"[0:v]scale={W}:{H},setsar=1[bg];"
+              f"[2:v]scale={logo_w}:-1[lg];"
+              f"[bg][lg]overlay={konum}[v1];"
+              f"[v1]ass='{ass}':fontsdir='{FONT_DIR}'[v]")
     calistir(["ffmpeg", "-nostdin", "-v", "error", "-stats", "-y", "-stream_loop", "-1", "-i", arka,
               "-i", mp3, "-i", logo, "-filter_complex", fc, "-map", "[v]", "-map", "1:a",
               "-t", f"{toplam:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
@@ -524,10 +545,9 @@ def youtube_kartli(arka, mp3, ass, kart_png, logo, abone_mov, cikti, W, H, t_gir
     + ABONE_ARALIK'ta bir ve kapanışta ortada abone ol animasyonu."""
     toplam = sure_olc(mp3) + 0.6
     logo_w = round(W * 0.085)
+    # 2 Aralık: kart sadece giriş (hook) boyunca; sonra tam ekran hareketli arka plan + büyük altyazı. Köşe logosu yok.
     fc = (f"[0:v]scale={W}:{H},setsar=1[bg];"
-          f"[bg][2:v]overlay=0:0[v1];"
-          f"[3:v]scale={logo_w}:-1[lg];"
-          f"[v1][lg]overlay=x={W // 60}:y=H-h-{H // 60}[v2];"
+          f"[bg][2:v]overlay=0:0:enable='lt(t,{t_giris:.2f})'[v2];"
           f"[v2]ass='{ass}':fontsdir='{FONT_DIR}'[v3];"
           f"[v3][4:v]overlay=0:0:enable='gte(t,{t_giris:.2f})*lt(mod(t-{t_giris:.2f},{ABONE_ARALIK}),4)'[v4];"
           f"[v4][5:v]overlay=0:0:eof_action=pass" + ("[v5];" if rozet else "[v]"))
@@ -586,6 +606,15 @@ def tiktok_paylas_oku(mp4, kelimeler):
 ORTAK = os.path.join(BURA, "girdi")   # paylaşılan logo.png ve minecraft.png
 
 
+KOSE_LOGO_YOK = True
+
+
+def logo_yolu(klasor):
+    """Kanal logosu: turuncu-siyah maskot (girdi/maskot.png) varsa o, yoksa RG logosu."""
+    m = os.path.join(ORTAK, "maskot.png")
+    return m if os.path.exists(m) else varlik(klasor, "logo.png")
+
+
 def varlik(klasor, ad):
     """Bölüm klasöründe yoksa ortak girdi/ klasöründekini kullanır."""
     yol = os.path.join(klasor, ad)
@@ -621,7 +650,7 @@ def uret(tur, klasor, sure=None, onek="", ad=None):
         paragraflar = metin.strip().split("\n\n")
         giris_kelime = len(paragraflar[0].split())
         metin = paragraflar[0] + "\n\n" + YT_GIRIS + "\n\n" + "\n\n".join(paragraflar[1:]) + "\n\n" + YT_KAPANIS
-        boyut, metin_y = 84, 905
+        boyut, metin_y = 124, 560
     else:
         W, H = 1080, 1920
         yol = os.path.join(klasor, f"{ad}.txt")
@@ -653,19 +682,25 @@ def uret(tur, klasor, sure=None, onek="", ad=None):
     logo_y = metin_y - boyut * 1.15 - logo_h / 2 - 12
     ass = os.path.join(klasor, f"_{onek}{ad}.ass")
     if tur == "youtube":
-        ass_yaz(kelimeler, ass, W, H, boyut, metin_y, sinir=sure, kart=True)
+        t_kart = kelimeler[min(giris_kelime, len(kelimeler) - 1)][0]
+        ass_yaz(kelimeler, ass, W, H, boyut, metin_y, sinir=sure, kalin=True, baslangic=t_kart)
     else:
         grup = ayar["altyazi"] == "grup"
         ass_yaz(kelimeler, ass, W, H, 86 if grup else boyut, metin_y, sinir=sure, tek_kelime=not grup,
                 vurgu=vurgu, grup=grup)
     if tur == "youtube":
         import kart
-        arka = youtube_arka_plan(varlik(klasor, "minecraft.png"), os.path.join(ORTAK, "_youtube_bg.mp4"))
+        arka = youtube_hareketli_arka_plan(varlik(klasor, "minecraft.png"), os.path.join(ORTAK, "_youtube_bg_hareketli.mp4"))
         baslik = kart_basligi(klasor, open(os.path.join(klasor, "hikaye.txt"), encoding="utf-8").read())
-        k, _ = kart.kart_ciz(baslik, varlik(klasor, "logo.png"), W, H, kenar=(110, 45), alt_bosluk=230, baslik_max=100)
+        k, _ = kart.kart_ciz(baslik, logo_yolu(klasor), W, H, kenar=(110, 45), alt_bosluk=230, baslik_max=100)
         kart_png = os.path.join(klasor, f"_{onek}kart.png")
         k.save(kart_png)
-        kart.kapak(baslik, varlik(klasor, "logo.png"), varlik(klasor, "minecraft.png"), os.path.join(klasor, "kapak.jpg"))
+        kp = os.path.join(klasor, "kapak.txt")   # 1-3 kelimelik kapak sözü (Tarz 2); yoksa eski beyaz kartlı kapak
+        if os.path.exists(kp):
+            kart.kapak_sade(open(kp, encoding="utf-8").read(), logo_yolu(klasor), varlik(klasor, "minecraft.png"),
+                            os.path.join(klasor, "kapak.jpg"))
+        else:
+            kart.kapak(baslik, logo_yolu(klasor), varlik(klasor, "minecraft.png"), os.path.join(klasor, "kapak.jpg"))
         abone = kart.abone_animasyonu(os.path.join(ORTAK, "_abone.mov"), W, H)
         t_giris = kelimeler[min(giris_kelime, len(kelimeler) - 1)][0]
         t_kapanis = kelimeler[max(0, len(kelimeler) - len(YT_KAPANIS.split()))][0]
