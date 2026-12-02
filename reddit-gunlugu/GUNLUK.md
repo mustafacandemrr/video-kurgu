@@ -146,6 +146,8 @@ farklı günlerde karşılaştır. Sonuçları `bolumler/TIKTOK_TEST.md` tablosu
 izleme, %izlenme, tamamlama, profil ziyareti, yeni takipçi, YouTube'a giden). Kazanan ayar bir sonraki haftanın kontrolü olur.
 
 ### 📈 2 ARALIK DÜZENİ (kullanıcı isteği + YouTube Studio verisi) — HER BÖLÜMDE UYGULA
+
+> **Kapak güncellemesi (2 Aralık akşamı, kullanıcı isteği):** beyaz kart geri geldi (turkuaz çerçeve, bulanık Minecraft arka plan, logo + kanal adı). Kartın içinde uzun başlık yok; kapak.txt'deki 1-3 kelimelik söz dev harflerle yazılıyor (`kart.kapak_kartli_soz`). Sade tarz (`kapak_sade`) yedekte duruyor.
 Sorun: videolar birkaç yüz–birkaç bin izleniyor. YouTube Studio analizi: beyaz kartlı kapak %5-8 CTR; sade kapak
 (Minecraft + büyük logo + 1-3 kelime) %15-40 CTR. Sabit görüntü + beyaz kart izlenme süresini düşürüyor.
 

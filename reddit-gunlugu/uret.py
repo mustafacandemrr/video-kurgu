@@ -697,7 +697,7 @@ def uret(tur, klasor, sure=None, onek="", ad=None):
         k.save(kart_png)
         kp = os.path.join(klasor, "kapak.txt")   # 1-3 kelimelik kapak sözü (Tarz 2); yoksa eski beyaz kartlı kapak
         if os.path.exists(kp):
-            kart.kapak_sade(open(kp, encoding="utf-8").read(), logo_yolu(klasor), varlik(klasor, "minecraft.png"),
+            kart.kapak_kartli_soz(open(kp, encoding="utf-8").read(), logo_yolu(klasor), varlik(klasor, "minecraft.png"),
                             os.path.join(klasor, "kapak.jpg"))
         else:
             kart.kapak(baslik, logo_yolu(klasor), varlik(klasor, "minecraft.png"), os.path.join(klasor, "kapak.jpg"))

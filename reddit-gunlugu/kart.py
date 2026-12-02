@@ -117,6 +117,20 @@ def kapak(baslik, logo, arka, cikti, W=1280, H=720):
     return cikti
 
 
+def kapak_kartli_soz(soz, logo, arka, cikti, W=1280, H=720):
+    """YouTube kapağı (2 Aralık akşamı, kullanıcı isteği): eski beyaz kart geri geldi,
+    ama içinde uzun başlık yerine kapak.txt'deki 1-3 kelimelik dev söz (başlığı tekrar etmez)."""
+    bg = Image.open(arka).convert("RGB")
+    oran = max(W / bg.width, H / bg.height)
+    bg = bg.resize((round(bg.width * oran), round(bg.height * oran)), Image.LANCZOS)
+    bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
+    bg = bg.filter(ImageFilter.GaussianBlur(14)).convert("RGBA")
+    k, _ = kart_ciz(soz.strip(), logo, W, H, kenar=(60, 40), baslik_max=190)
+    bg.alpha_composite(k)
+    bg.convert("RGB").save(cikti, quality=95)
+    return cikti
+
+
 def kapak_sade(soz, logo, arka, cikti, W=1280, H=720):
     """YouTube kapağı, Tarz 2 (2 Aralık, YouTube Studio verisi: bu tarz %15-40 CTR, beyaz kart %5-8):
     canlı Minecraft arka planı (bulanık değil) + ortada büyük logo + altında 1-3 kelimelik vurucu söz.
