@@ -43,7 +43,7 @@ def _sigdir(metin, d, genislik, yukseklik, en_buyuk, en_kucuk=40, satir_aralik=1
         f = _font(boyut)
         satirlar = _sar(metin, f, genislik, d)
         h = len(satirlar) * boyut * satir_aralik
-        if h <= yukseklik:
+        if h <= yukseklik and max(d.textlength(x, font=f) for x in satirlar) <= genislik:
             return f, satirlar, boyut
     f = _font(en_kucuk)
     return f, _sar(metin, f, genislik, d), en_kucuk
