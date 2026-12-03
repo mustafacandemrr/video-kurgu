@@ -55,3 +55,6 @@ Hipotez olarak oku: tek videonun sonucu karar için yetmez; aynı değişkeni en
 | 2026-12-03 | 1 Bilezik | arka plan | karışık | | | | | | | | |
 | 2026-12-03 | 2 Bilezik | arka plan | metal + el sanatı | | | | | | | | |
 | 2026-12-03 | 3 Bilezik | arka plan | renkli hızlı kesim | | | | | | | | |
+| 2026-12-04 | 1 Balo | arka plan | karışık | | | | | | | | |
+| 2026-12-04 | 2 Balo | arka plan | saç + el sanatı | | | | | | | | |
+| 2026-12-04 | 3 Balo | arka plan | renkli hızlı kesim | | | | | | | | |
