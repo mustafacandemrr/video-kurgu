@@ -58,3 +58,6 @@ Hipotez olarak oku: tek videonun sonucu karar için yetmez; aynı değişkeni en
 | 2026-12-04 | 1 Balo | arka plan | karışık | | | | | | | | |
 | 2026-12-04 | 2 Balo | arka plan | saç + el sanatı | | | | | | | | |
 | 2026-12-04 | 3 Balo | arka plan | renkli hızlı kesim | | | | | | | | |
+| 2026-12-05 | 1 Defter | arka plan | karışık | | | | | | | | |
+| 2026-12-05 | 2 Defter | arka plan | pasta + el sanatı | | | | | | | | |
+| 2026-12-05 | 3 Defter | arka plan | renkli hızlı kesim | | | | | | | | |

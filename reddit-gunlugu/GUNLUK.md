@@ -381,7 +381,7 @@ YouTube: @sultanreddit, @zenginreddit, @emirreddit (Emir YouTube'a İngilizce ba
   17. ✅ (27.11 akşam) Sultan YT 17 B — "Üç yakın arkadaşım bana haber vermeden uçuşlarını değiştirdi. 'Sen grubu geciktiriyorsun'…"
   18. ✅ (27.11) Sultan YT 12 B — "Mezun olduktan sonra yengem hamile kaldı ve ağabeyim, annemle babamı beni evden atmaya…"
   19. ✅ (01.12) Sultan YT 18 B — "Doğum günümden her zaman korkmuştum. Her yıl o günde, annemin mezarının başında…"
-  20. Sultan YT 21 B — "Annem, bakılmak için doğmuş kadınlardan biridir ve ben küçükken bile bununla gurur duyardı…"
+  20. ✅ (05.12) Sultan YT 21 B — "Annem, bakılmak için doğmuş kadınlardan biridir ve ben küçükken bile bununla gurur duyardı…"
   21. ✅ (02.12) Emir YT 35 B — "İş arkadaşım lüks arabadan indiğimi gördü…" (Madison kurulumu yukarıda)
   22. ✅ (04.12) Sultan YT 36 B — "Mezuniyet balosundan bir gece önce sınıfımızın WhatsApp grubu bir anda patladı…" → veli grubu, taksici baba
 
