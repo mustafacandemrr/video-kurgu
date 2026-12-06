@@ -14,9 +14,10 @@ const TEMALAR = {
   kar:  {gok:[0x9fb8d0,0xe8f0f8], ust:0xf4f8ff, yan:0x7d6a5a, su:0x9fd0ee, yaprak:0x2f5d3a, gov:0x5a3d22, sis:0xdfe9f2, isik:0.95, kar:true, bulut:0xf0f4f8},
   col:  {gok:[0x8fc6ff,0xfff1d6], ust:0xe8cf8a, yan:0xc9a560, su:0x3aa6c8, yaprak:0x4f9a3a, gov:0x3f7d2c, sis:0xf6e4c0, isik:1.1, kar:false, kaktus:true, bulut:0xffffff},
   gun:  {gok:[0xff8a5c,0xffd27a], ust:0x7fae3a, yan:0x7a4e2e, su:0x5a6fb8, yaprak:0xb85c2e, gov:0x5a3a20, sis:0xffb98a, isik:0.85, kar:false, bulut:0xffd0b0},
-  gece: {gok:[0x0b1030,0x2a2f6a], ust:0x2f5a4a, yan:0x3a2c40, su:0x1a3a7a, yaprak:0x1f4a3a, gov:0x2a1a14, sis:0x141a40, isik:0.35, kar:false, bulut:0x4a4f80, fener:true},
+  gece: {gok:[0x16205a,0x4a4f9a], ust:0x3f7a5f, yan:0x5a4258, su:0x2a5aaa, yaprak:0x2f6a50, gov:0x4a2e20, sis:0x2a3270, isik:0.6, kar:false, bulut:0x4a4f80, fener:true},
 };
 const T = TEMALAR[TEMA];
+const F = ({yaz:0, kar:1.7, col:3.1, gun:4.6, gece:5.9})[TEMA]||0;   // her tema farklı arazi
 const r = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
 r.setSize(W,H); r.setPixelRatio(1); document.body.appendChild(r.domElement);
 const sc = new THREE.Scene();
@@ -26,17 +27,17 @@ const gr = gx.createLinearGradient(0,0,0,256); gr.addColorStop(0,'#'+T.gok[0].to
 gx.fillStyle=gr; gx.fillRect(0,0,2,256); sc.background = new THREE.CanvasTexture(gc);
 sc.fog = new THREE.Fog(T.sis, 40, 120);
 const cam = new THREE.PerspectiveCamera(70, W/H, 0.1, 400);
-sc.add(new THREE.HemisphereLight(0xffffff, 0x445533, 0.75*T.isik));
-const gunes = new THREE.DirectionalLight(0xffffff, 0.9*T.isik); gunes.position.set(30,60,20); sc.add(gunes);
+sc.add(new THREE.HemisphereLight(0xffffff, 0x556644, 1.0*T.isik));
+const gunes = new THREE.DirectionalLight(0xffffff, 1.1*T.isik); gunes.position.set(30,60,20); sc.add(gunes);
 
 // periyodik gürültü (z yönünde L periyotlu)
 function h(x,z){
   const k = 2*Math.PI/L;
   let v = 6
-   + 3.2*Math.sin(z*k*2 + 0.7)*Math.cos(x*0.11)
-   + 2.4*Math.sin(z*k*5 + x*0.17 + 1.3)
-   + 1.6*Math.cos(z*k*9 - x*0.23)
-   + 1.1*Math.sin(z*k*13 + x*0.41 + 2.1);
+   + 3.2*Math.sin(z*k*2 + 0.7 + F)*Math.cos(x*0.11 + F)
+   + 2.4*Math.sin(z*k*5 + x*0.17 + 1.3 + 2*F)
+   + 1.6*Math.cos(z*k*9 - x*0.23 + 3*F)
+   + 1.1*Math.sin(z*k*13 + x*0.41 + 2.1 + 5*F);
   v += Math.abs(x)*0.09;                     // kenarlar yükselir (vadi)
   return Math.round(v);
 }
@@ -80,7 +81,7 @@ for(let z=0; z<L; z++) for(let x=-GEN/2; x<GEN/2; x++){
   const kom = Math.min(h(x+1,z),h(x-1,z),h(x,z+1),h(x,z-1));
   for(let yy=y-1; yy>=Math.max(kom, y-4); yy--) (yy<y-2?liste.tas:liste.top).push([x,yy,z]);
   // ağaç / kaktüs
-  if(y>SU+1 && Math.abs(x)>3 && rnd(x,z)<0.018){
+  if(y>SU+1 && Math.abs(x - yolX(z))>6 && rnd(x+F*7,z)<0.018){
     if(T.kaktus){ const b=2+(rnd(z,x)*3|0); for(let i=1;i<=b;i++) liste.yap.push([x,y+i,z]); }
     else{
       const b=3+(rnd(z,x)*2|0);
@@ -164,7 +165,7 @@ if(T.kar){
   kar=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:0.15})); sc.add(kar);
 }
 // kamera yolu: z boyunca ilerler, x hafifçe kıvrılır (periyodik), yükseklik araziyi takip eder
-function yolX(z){ const k=2*Math.PI/L; return 6*Math.sin(z*k*2)+3*Math.sin(z*k*3+1); }
+function yolX(z){ const k=2*Math.PI/L; return 6*Math.sin(z*k*2+F)+3*Math.sin(z*k*3+1+F); }
 function yukseklik(z){ let m=-1e9; for(let d=0; d<10; d+=2){ m=Math.max(m, h(Math.round(yolX(z+d)), Math.round(z+d))); } return Math.max(m, SU)+7.5; }
 window.ciz = function(t){
   const u = (t % SURE)/SURE; const z = u*L;

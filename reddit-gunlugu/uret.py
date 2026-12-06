@@ -544,7 +544,7 @@ def youtube_oyun_arka_plan(klasor, cikti, W=1920, H=1080):
     for i, t in enumerate(sira):
         girdiler += ["-i", os.path.join(kd, f"{t}.mp4")]
         fc += f"[{i}:v]scale={W}:{H}:flags=bicubic,setsar=1,fps={FPS}[v{i}];"
-    fc += "".join(f"[v{i}]" for i in range(len(sira))) + f"concat=n={len(sira)}:v=1:a=0,drawbox=c=black@0.38:t=fill,format=yuv420p[v]"
+    fc += "".join(f"[v{i}]" for i in range(len(sira))) + f"concat=n={len(sira)}:v=1:a=0,eq=saturation=1.25,drawbox=c=black@0.32:t=fill,format=yuv420p[v]"
     calistir(["ffmpeg", "-nostdin", "-v", "error", "-y", *girdiler, "-filter_complex", fc, "-map", "[v]",
               "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", cikti])
     return cikti
