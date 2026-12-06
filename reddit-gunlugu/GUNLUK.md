@@ -13,6 +13,12 @@ which ffmpeg ffprobe   # yoksa: apt-get install -y ffmpeg
 ```
 Font repoda: `fonts/Montserrat-ExtraBold.otf`. Logo ve Minecraft görseli: `girdi/logo.png`, `girdi/minecraft.png`.
 
+## 0b. ChatGPT hikayesi (6 Aralık 2026, kullanıcı kararı — önce buna bak)
+Kullanıcı hikaye ve hook'u ChatGPT'ye yazdırıp Drive'a "Hikaye <gün> Aralık" adlı Google Doc olarak koyuyor.
+Varsa: yeniden yazma; sadece yazım/tutarlılık düzelt, "Bu hesabı…" paragrafını ekle, <3.150 kelimeyse olay örgüsünü
+değiştirmeden tamamla; belgedeki hook/başlık/kapak yazısını kullan; araştırmayı atla. Yoksa aşağıdaki gibi kendin yaz.
+Render kuyruğunda elle onay (_hazir) bekleme adımı olmasın.
+
 ## 1. Araştır: ne izleniyor?
 Amaç: bugünün hikayesini, şu an en çok izlenen tema ve kanca kalıplarına göre seçmek. 10-15 dakikayı geçirme.
 
