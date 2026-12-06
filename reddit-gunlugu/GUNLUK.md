@@ -397,7 +397,7 @@ YouTube: @sultanreddit, @zenginreddit, @emirreddit (Emir YouTube'a İngilizce ba
   21. ✅ (02.12) Emir YT 35 B — "İş arkadaşım lüks arabadan indiğimi gördü…" (Madison kurulumu yukarıda)
   22. ✅ (04.12) Sultan YT 36 B — "Mezuniyet balosundan bir gece önce sınıfımızın WhatsApp grubu bir anda patladı…" → veli grubu, taksici baba
   23. ✅ (06.12) Sultan YT 21 B — "Çocukken yanımıza yeni evli bir çift taşındı. Annem ve babam sıcakkanlı…" → karşı komşu, felçli baba
-  24. Sultan YT 17 B — "Erkek kardeşim bana mesaj attı: bu yılki tatilde senin için yer yok…" (yılbaşına uyarla)
+  24. ✅ (07.12) Sultan YT 17 B — "Erkek kardeşim bana mesaj attı: bu yılki tatilde senin için yer yok…" (yılbaşına uyarla)
   25. Sultan YT 19 B — "Düğünümüzden üç ay önce… evlatlık kız kardeşimle evlilik cüzdanı…"
 
 ### TikTok kapanışı (14 Kasım 2026)
