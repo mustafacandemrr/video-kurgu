@@ -19,6 +19,12 @@ Varsa: yeniden yazma; sadece yazım/tutarlılık düzelt, "Bu hesabı…" paragr
 değiştirmeden tamamla; belgedeki hook/başlık/kapak yazısını kullan; araştırmayı atla. Yoksa aşağıdaki gibi kendin yaz.
 Render kuyruğunda elle onay (_hazir) bekleme adımı olmasın.
 
+## 0c. YouTube arka planı = özgün oyun görüntüsü (6 Aralık 2026, kullanıcı: "hareketli telifsiz oyun videosu, farklı farklı")
+`oyun/sahne.html` (three.js, kendi blok dünyamız; ticari oyun görüntüsü YOK) → `girdi/oyun_klipler/{yaz,gun,kar,col,gece}.mp4`
+(2 dk, dikişsiz döngü). `uret.py youtube` bunları tarihe göre dönen sırayla birleştirir (2 dk'da bir tema değişir).
+Klipler yoksa (yeni konteyner): `cd oyun && npm install && node kaydet.js <tema> 120 30 ../girdi/oyun_klipler/<tema>.mp4`
+(~20 dk/tema; 4 çekirdekte 2 paralel). Yoksa script eski Minecraft resmine düşer.
+
 ## 1. Araştır: ne izleniyor?
 Amaç: bugünün hikayesini, şu an en çok izlenen tema ve kanca kalıplarına göre seçmek. 10-15 dakikayı geçirme.
 

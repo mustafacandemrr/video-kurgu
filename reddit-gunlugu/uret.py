@@ -521,6 +521,35 @@ def youtube_hareketli_arka_plan(resim, cikti, W=1920, H=1080, sure=60):
     return cikti
 
 
+OYUN_TEMALAR = ["yaz", "gun", "kar", "col", "gece"]
+
+
+def youtube_oyun_arka_plan(klasor, cikti, W=1920, H=1080):
+    """6 Aralık: arka plan = kendi ürettiğimiz özgün blok-dünyası oyun görüntüsü (oyun/sahne.html, telifsiz).
+    girdi/oyun_klipler/<tema>.mp4 (2 dk, dikişsiz döngü). Tema sırası bölüm tarihine göre döner, böylece her video
+    farklı temayla başlar ve 2 dakikada bir tema değişir. Klipler yoksa None döner (eski Minecraft resmi kullanılır).
+    Klipleri üretmek: cd oyun && npm install && node kaydet.js <tema> 120 30 ../girdi/oyun_klipler/<tema>.mp4"""
+    if os.path.exists(cikti):
+        return cikti
+    kd = os.path.join(ORTAK, "oyun_klipler")
+    var = [t for t in OYUN_TEMALAR if os.path.exists(os.path.join(kd, f"{t}.mp4"))]
+    if not var:
+        print("  UYARI: oyun klipleri yok, eski Minecraft arka planı kullanılıyor")
+        return None
+    import hashlib
+    k = int(hashlib.md5(os.path.basename(os.path.normpath(klasor)).encode()).hexdigest(), 16) % len(var)
+    sira = var[k:] + var[:k]
+    print(f"  oyun arka planı sırası: {sira}")
+    girdiler, fc = [], ""
+    for i, t in enumerate(sira):
+        girdiler += ["-i", os.path.join(kd, f"{t}.mp4")]
+        fc += f"[{i}:v]scale={W}:{H}:flags=bicubic,setsar=1,fps={FPS}[v{i}];"
+    fc += "".join(f"[v{i}]" for i in range(len(sira))) + f"concat=n={len(sira)}:v=1:a=0,drawbox=c=black@0.38:t=fill,format=yuv420p[v]"
+    calistir(["ffmpeg", "-nostdin", "-v", "error", "-y", *girdiler, "-filter_complex", fc, "-map", "[v]",
+              "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", cikti])
+    return cikti
+
+
 def video_yap(arka, mp3, ass, logo, cikti, W, H, logo_y, sure=None, kose_logo=False):
     """Arka planı döngüler; logo ve ASS altyazıyı gömer; sesi ekler."""
     toplam = sure if sure else sure_olc(mp3) + 0.6
@@ -690,7 +719,8 @@ def uret(tur, klasor, sure=None, onek="", ad=None):
                 vurgu=vurgu, grup=grup)
     if tur == "youtube":
         import kart
-        arka = youtube_hareketli_arka_plan(varlik(klasor, "minecraft.png"), os.path.join(ORTAK, "_youtube_bg_hareketli.mp4"))
+        arka = youtube_oyun_arka_plan(klasor, os.path.join(klasor, f"_{onek}oyun_bg.mp4")) \
+            or youtube_hareketli_arka_plan(varlik(klasor, "minecraft.png"), os.path.join(ORTAK, "_youtube_bg_hareketli.mp4"))
         baslik = kart_basligi(klasor, open(os.path.join(klasor, "hikaye.txt"), encoding="utf-8").read())
         k, _ = kart.kart_ciz(baslik, logo_yolu(klasor), W, H, kenar=(110, 45), alt_bosluk=230, baslik_max=100)
         kart_png = os.path.join(klasor, f"_{onek}kart.png")

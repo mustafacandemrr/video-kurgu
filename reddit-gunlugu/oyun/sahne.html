@@ -1,0 +1,181 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script src="node_modules/three/build/three.min.js"></script></head><body>
+<script>
+// Özgün blok dünyası: kamera periyodik (kesintisiz döngü) bir arazinin üstünde ilerler.
+const P = new URLSearchParams(location.search);
+const W = +(P.get('w')||1280), H = +(P.get('h')||720);
+const TEMA = P.get('tema')||'yaz';
+const SURE = +(P.get('sure')||120);          // döngü süresi (sn)
+const L = 240;                               // arazi periyodu (blok)
+const GEN = 56;                              // arazi genişliği
+const TEMALAR = {
+  yaz:  {gok:[0x7ec8ff,0xd8f0ff], ust:0x5cb83a, yan:0x8a5a33, su:0x2f7fd8, yaprak:0x2e8b3a, gov:0x6b4423, sis:0xbfe3ff, isik:1.0, kar:false, bulut:0xffffff},
+  kar:  {gok:[0x9fb8d0,0xe8f0f8], ust:0xf4f8ff, yan:0x7d6a5a, su:0x9fd0ee, yaprak:0x2f5d3a, gov:0x5a3d22, sis:0xdfe9f2, isik:0.95, kar:true, bulut:0xf0f4f8},
+  col:  {gok:[0x8fc6ff,0xfff1d6], ust:0xe8cf8a, yan:0xc9a560, su:0x3aa6c8, yaprak:0x4f9a3a, gov:0x3f7d2c, sis:0xf6e4c0, isik:1.1, kar:false, kaktus:true, bulut:0xffffff},
+  gun:  {gok:[0xff8a5c,0xffd27a], ust:0x7fae3a, yan:0x7a4e2e, su:0x5a6fb8, yaprak:0xb85c2e, gov:0x5a3a20, sis:0xffb98a, isik:0.85, kar:false, bulut:0xffd0b0},
+  gece: {gok:[0x0b1030,0x2a2f6a], ust:0x2f5a4a, yan:0x3a2c40, su:0x1a3a7a, yaprak:0x1f4a3a, gov:0x2a1a14, sis:0x141a40, isik:0.35, kar:false, bulut:0x4a4f80, fener:true},
+};
+const T = TEMALAR[TEMA];
+const r = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+r.setSize(W,H); r.setPixelRatio(1); document.body.appendChild(r.domElement);
+const sc = new THREE.Scene();
+// gökyüzü gradyanı
+const gc = document.createElement('canvas'); gc.width=2; gc.height=256; const gx=gc.getContext('2d');
+const gr = gx.createLinearGradient(0,0,0,256); gr.addColorStop(0,'#'+T.gok[0].toString(16).padStart(6,'0')); gr.addColorStop(1,'#'+T.gok[1].toString(16).padStart(6,'0'));
+gx.fillStyle=gr; gx.fillRect(0,0,2,256); sc.background = new THREE.CanvasTexture(gc);
+sc.fog = new THREE.Fog(T.sis, 40, 120);
+const cam = new THREE.PerspectiveCamera(70, W/H, 0.1, 400);
+sc.add(new THREE.HemisphereLight(0xffffff, 0x445533, 0.75*T.isik));
+const gunes = new THREE.DirectionalLight(0xffffff, 0.9*T.isik); gunes.position.set(30,60,20); sc.add(gunes);
+
+// periyodik gürültü (z yönünde L periyotlu)
+function h(x,z){
+  const k = 2*Math.PI/L;
+  let v = 6
+   + 3.2*Math.sin(z*k*2 + 0.7)*Math.cos(x*0.11)
+   + 2.4*Math.sin(z*k*5 + x*0.17 + 1.3)
+   + 1.6*Math.cos(z*k*9 - x*0.23)
+   + 1.1*Math.sin(z*k*13 + x*0.41 + 2.1);
+  v += Math.abs(x)*0.09;                     // kenarlar yükselir (vadi)
+  return Math.round(v);
+}
+const SU = 4;
+const kutu = new THREE.BoxGeometry(1,1,1);
+// yan yüz dokusu: üst şerit renkli (çim), altı toprak
+function yuzDoku(ust, yan, seritOran){
+  const c=document.createElement('canvas'); c.width=16; c.height=16; const x=c.getContext('2d');
+  const hex=v=>'#'+v.toString(16).padStart(6,'0');
+  x.fillStyle=hex(yan); x.fillRect(0,0,16,16);
+  // hafif piksel gürültüsü
+  for(let i=0;i<60;i++){x.fillStyle=`rgba(0,0,0,${Math.random()*0.15})`; x.fillRect((Math.random()*16)|0,(Math.random()*16)|0,1,1);}
+  x.fillStyle=hex(ust); x.fillRect(0,0,16,Math.round(16*seritOran));
+  for(let i=0;i<16;i++){ if(Math.random()<0.5){x.fillRect(i,Math.round(16*seritOran),1,1+(Math.random()*2|0));} }
+  const t=new THREE.CanvasTexture(c); t.magFilter=THREE.NearestFilter; t.minFilter=THREE.NearestFilter; return t;
+}
+function duzDoku(renk){
+  const c=document.createElement('canvas'); c.width=16; c.height=16; const x=c.getContext('2d');
+  x.fillStyle='#'+renk.toString(16).padStart(6,'0'); x.fillRect(0,0,16,16);
+  for(let i=0;i<70;i++){x.fillStyle=`rgba(${Math.random()<0.5?'0,0,0':'255,255,255'},${Math.random()*0.12})`; x.fillRect((Math.random()*16)|0,(Math.random()*16)|0,1,1);}
+  const t=new THREE.CanvasTexture(c); t.magFilter=THREE.NearestFilter; t.minFilter=THREE.NearestFilter; return t;
+}
+const mYan = new THREE.MeshLambertMaterial({map:yuzDoku(T.ust,T.yan,0.25)});
+const mUst = new THREE.MeshLambertMaterial({map:duzDoku(T.ust)});
+const mAlt = new THREE.MeshLambertMaterial({map:duzDoku(T.yan)});
+const cimMat = [mYan,mYan,mUst,mAlt,mYan,mYan];
+const topMat = new THREE.MeshLambertMaterial({map:duzDoku(T.yan)});
+const tasMat = new THREE.MeshLambertMaterial({map:duzDoku(0x8a8a8a)});
+const govMat = new THREE.MeshLambertMaterial({map:duzDoku(T.gov)});
+const yapMat = new THREE.MeshLambertMaterial({map:duzDoku(T.yaprak)});
+const kumMat = new THREE.MeshLambertMaterial({map:duzDoku(0xe3d28f)});
+
+// iki kopya arazi (kesintisiz döngü için z=0..L ve z=L..2L)
+const liste = {cim:[], top:[], tas:[], gov:[], yap:[], kum:[]};
+function rnd(a,b){ const s=Math.sin(a*12.9898+b*78.233)*43758.5453; return s-Math.floor(s); }
+for(let z=0; z<L; z++) for(let x=-GEN/2; x<GEN/2; x++){
+  const y = h(x,z);
+  const kumsal = y<=SU+1 && !T.kar;
+  (kumsal?liste.kum:liste.cim).push([x,y,z]);
+  // görünen yan yüzler için 2 blok aşağısı
+  const kom = Math.min(h(x+1,z),h(x-1,z),h(x,z+1),h(x,z-1));
+  for(let yy=y-1; yy>=Math.max(kom, y-4); yy--) (yy<y-2?liste.tas:liste.top).push([x,yy,z]);
+  // ağaç / kaktüs
+  if(y>SU+1 && Math.abs(x)>3 && rnd(x,z)<0.018){
+    if(T.kaktus){ const b=2+(rnd(z,x)*3|0); for(let i=1;i<=b;i++) liste.yap.push([x,y+i,z]); }
+    else{
+      const b=3+(rnd(z,x)*2|0);
+      for(let i=1;i<=b;i++) liste.gov.push([x,y+i,z]);
+      for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++)for(let dy=b-1;dy<=b+1;dy++){
+        if(Math.abs(dx)+Math.abs(dz)+(dy>b?1:0)>3) continue; if(dx==0&&dz==0&&dy<=b) continue;
+        liste.yap.push([x+dx,y+dy,z+dz]);
+      }
+    }
+  }
+}
+// Sadece görünen yüzleri çiz (birleştirilmiş geometri) — yazılım GL'de hızlı.
+const dolu = new Map();
+const K=(x,y,z)=>x+','+y+','+z;
+for(const [tip,arr] of Object.entries(liste)) for(const p of arr) dolu.set(K(p[0],p[1],p[2]), tip);
+const YUZ = [ // normal, 4 köşe
+ [[1,0,0],[[.5,-.5,.5],[.5,-.5,-.5],[.5,.5,-.5],[.5,.5,.5]],'yan'],
+ [[-1,0,0],[[-.5,-.5,-.5],[-.5,-.5,.5],[-.5,.5,.5],[-.5,.5,-.5]],'yan'],
+ [[0,1,0],[[-.5,.5,.5],[.5,.5,.5],[.5,.5,-.5],[-.5,.5,-.5]],'ust'],
+ [[0,-1,0],[[-.5,-.5,-.5],[.5,-.5,-.5],[.5,-.5,.5],[-.5,-.5,.5]],'alt'],
+ [[0,0,1],[[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]],'yan'],
+ [[0,0,-1],[[.5,-.5,-.5],[-.5,-.5,-.5],[-.5,.5,-.5],[.5,.5,-.5]],'yan'],
+];
+const kova = {};
+function kv(ad){ return kova[ad] || (kova[ad]={p:[],n:[],u:[],i:[]}); }
+function malzemeAd(tip, yon){
+  if(tip==='cim') return yon==='ust'?'cimUst':(yon==='alt'?'top':'cimYan');
+  return tip;
+}
+for(const [key,tip] of dolu){
+  const [x,y,z]=key.split(',').map(Number);
+  for(const [n,v,yon] of YUZ){
+    const kom = dolu.get(K(x+n[0],y+n[1],z+n[2]));
+    if(kom && kom!=='yap') continue;        // komşu doluysa yüz görünmez
+    if(tip==='yap' && kom==='yap') continue;
+    for(const kopya of [0,1]){
+      const k=kv(malzemeAd(tip,yon)); const b=k.p.length/3;
+      for(const c of v){ k.p.push(x+c[0], y+c[1], -(z+kopya*L)+(-c[2])); k.n.push(n[0],n[1],-n[2]); }
+      k.u.push(0,0, 1,0, 1,1, 0,1);
+      k.i.push(b,b+2,b+1, b,b+3,b+2);
+    }
+  }
+}
+const MAT = {cimUst:mUst, cimYan:mYan, top:topMat, tas:tasMat, gov:govMat, yap:yapMat, kum:kumMat};
+for(const [ad,k] of Object.entries(kova)){
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(k.p,3));
+  g.setAttribute('normal',new THREE.Float32BufferAttribute(k.n,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(k.u,2));
+  g.setIndex(k.i);
+  const m=MAT[ad]; m.side=THREE.DoubleSide;
+  sc.add(new THREE.Mesh(g,m));
+}
+// su
+const su = new THREE.Mesh(new THREE.PlaneGeometry(GEN, 2*L), new THREE.MeshLambertMaterial({color:T.su, transparent:true, opacity:0.78}));
+su.rotation.x=-Math.PI/2; su.position.set(-0.5, SU+0.4, -L+0.5); sc.add(su);
+// bulutlar
+const bulutlar=[];
+const bMat = new THREE.MeshLambertMaterial({color:T.bulut, transparent:true, opacity:0.9, emissive:T.bulut, emissiveIntensity:0.35});
+for(let i=0;i<40;i++){
+  const b = new THREE.Mesh(new THREE.BoxGeometry(6+rnd(i,1)*10, 1.5, 4+rnd(i,2)*6), bMat);
+  b.position.set((rnd(i,3)-0.5)*120, 30+rnd(i,4)*6, -rnd(i,5)*2*L); b.userData.x0=b.position.x; sc.add(b); bulutlar.push(b);
+}
+// gece: fenerler + yıldızlar
+if(T.fener){
+  const fm = new THREE.MeshBasicMaterial({color:0xffc35a});
+  for(let i=0;i<120;i++){
+    const x=((rnd(i,7)-0.5)*GEN)|0, z=(rnd(i,8)*L)|0, y=h(x,z);
+    for(const k of [0,1]){ const f=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.5,0.5), fm); f.position.set(x,y+1.2,-(z+k*L)); sc.add(f); }
+  }
+  const yg=new THREE.BufferGeometry(); const pts=[];
+  for(let i=0;i<800;i++){ const a=rnd(i,9)*Math.PI*2, e=0.15+rnd(i,10)*1.3; pts.push(Math.cos(a)*300*Math.cos(e), 300*Math.sin(e), Math.sin(a)*300*Math.cos(e)); }
+  yg.setAttribute('position', new THREE.Float32BufferAttribute(pts,3));
+  const yz=new THREE.Points(yg,new THREE.PointsMaterial({color:0xffffff,size:1.2,fog:false})); sc.add(yz); window._yz=yz;
+}
+// kar taneleri
+let kar=null;
+if(T.kar){
+  const g=new THREE.BufferGeometry(); const p=[]; for(let i=0;i<3000;i++) p.push((rnd(i,11)-0.5)*60, rnd(i,12)*30, -rnd(i,13)*60);
+  g.setAttribute('position', new THREE.Float32BufferAttribute(p,3));
+  kar=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:0.15})); sc.add(kar);
+}
+// kamera yolu: z boyunca ilerler, x hafifçe kıvrılır (periyodik), yükseklik araziyi takip eder
+function yolX(z){ const k=2*Math.PI/L; return 6*Math.sin(z*k*2)+3*Math.sin(z*k*3+1); }
+function yukseklik(z){ let m=-1e9; for(let d=0; d<10; d+=2){ m=Math.max(m, h(Math.round(yolX(z+d)), Math.round(z+d))); } return Math.max(m, SU)+7.5; }
+window.ciz = function(t){
+  const u = (t % SURE)/SURE; const z = u*L;
+  const yk = (yukseklik(z)+yukseklik(z+3)+yukseklik(z-3))/3;
+  cam.position.set(yolX(z), yk, -z);
+  const ileri = z+12;
+  cam.lookAt(yolX(ileri), yk-4.2 + 0.6*Math.sin(u*2*Math.PI*6), -ileri);
+  bulutlar.forEach(b=>{ b.position.x = ((b.userData.x0 + 60 + 120*u) % 120) - 60; });
+  if(kar){ kar.position.set(cam.position.x, cam.position.y-15 - ((t*3)%30) + 15, cam.position.z+20); }
+  if(window._yz) window._yz.position.copy(cam.position);
+  r.render(sc, cam);
+};
+window.hazir = true;
+</script></body></html>
