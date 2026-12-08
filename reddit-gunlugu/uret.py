@@ -37,7 +37,11 @@ import urllib.request
 BURA = os.path.dirname(os.path.abspath(__file__))
 FONT_DIR = os.path.join(BURA, "fonts")
 FONT = "Montserrat ExtraBold"
-SES = "tr-TR-AhmetNeural"
+SES = "tr-TR-EmelNeural"          # 8 Aralık (kullanıcı): hikâyeyi kadın anlatıcı okur (Sultan'da tutuyor)
+SES_SUNUCU = "tr-TR-AhmetNeural"  # giriş/kapanış hep aynı erkek ses: "Merhaba, ben Mustafa…"
+SUNUCU = "@@"                     # paragraf bu işaretle başlıyorsa SES_SUNUCU ile okunur
+YT_MERHABA = "Merhaba, ben Mustafa."
+SON_RICA = "Düşüncelerinizi yorumlara yazmayı unutmayın."
 HIZ = "+10%"          # YouTube
 HIZ_TIKTOK = "+20%"   # TikTok: rakip (@emirreddit) ~5,5 hece/sn konuşuyor
 BOSLUK_TIKTOK = 0.10  # TikTok: kelimeler arası en uzun sessizlik (sn); rakipte 0,25 sn üstü duraklama yok
@@ -54,11 +58,11 @@ SARI = "&H0000D4FF&"            # #FFD400 vurgu rengi (BGR)
 VARSAYILAN_AYAR = {"altyazi": "tek", "tempo": "hizli", "arka": "karisik"}
 TEMPO = {"hizli": ("+20%", 0.10), "dogal": ("+12%", 0.40)}   # (edge-tts hızı, en uzun duraklama sn)
 # YouTube: kanal yeni, abone hatırlatmaları (sesli + ekranda abone ol animasyonu)
-YT_GIRIS = ("Başlamadan önce küçük bir rica. Kanalımız daha çok yeni. Bu hikayeyi beğenirsen abone olmayı "
-            "ve zil butonuna basmayı unutma. Şimdi hikayeye geçelim.")
-YT_KAPANIS = ("Hikayeyi sonuna kadar dinlediğin için teşekkürler. Kanalımız daha çok yeni ve her abonelik bize "
-              "çok büyük destek oluyor. Abone olmayı, videoyu beğenmeyi ve yorumlara kendi fikrini yazmayı unutma. "
-              "Bir sonraki hikayede görüşmek üzere.")
+YT_GIRIS = ("Başlamadan önce küçük bir rica. Kanalımız daha çok yeni. Bu hikayeyi beğendiyseniz abone olmayı "
+            "ve zil butonuna basmayı unutmayın. Şimdi hikayeye geçelim.")
+YT_KAPANIS = ("Hikayeyi sonuna kadar dinlediğiniz için teşekkürler. Kanalımız daha çok yeni ve her abonelik bize "
+              "çok büyük destek oluyor. Abone olmayı ve videoyu beğenmeyi unutmayın. "
+              "Bir sonraki hikayede görüşmek üzere. " + SON_RICA)
 ABONE_ARALIK = 300   # sn: ekranda abone ol animasyonu sıklığı
 PEXELS_ARAMALAR = ["satisfying slime", "soap cutting", "kinetic sand"]
 FPS = 30
@@ -75,22 +79,26 @@ def sure_olc(yol):
 
 # ---------------------------------------------------------------- SES ----
 def parcala(metin, sinir=1500):
-    """Uzun metni paragraf sınırlarından ~1500 karakterlik parçalara böler."""
-    parcalar, simdiki = [], ""
+    """Uzun metni paragraf sınırlarından ~1500 karakterlik parçalara böler: [(metin, ses), …].
+    SUNUCU (@@) ile başlayan paragraflar erkek sunucu sesiyle, diğerleri anlatıcı sesiyle okunur."""
+    parcalar, simdiki, ses = [], "", SES
     for p in [x.strip() for x in metin.split("\n") if x.strip()]:
-        if simdiki and len(simdiki) + len(p) > sinir:
-            parcalar.append(simdiki)
+        pses = SES_SUNUCU if p.startswith(SUNUCU) else SES
+        p = p[len(SUNUCU):].strip() if p.startswith(SUNUCU) else p
+        if simdiki and (len(simdiki) + len(p) > sinir or pses != ses):
+            parcalar.append((simdiki, ses))
             simdiki = ""
+        ses = pses
         simdiki = (simdiki + "\n" + p).strip()
     if simdiki:
-        parcalar.append(simdiki)
+        parcalar.append((simdiki, ses))
     return parcalar
 
 
-async def _tts_parca(metin, mp3, hiz=HIZ):
+async def _tts_parca(metin, mp3, hiz=HIZ, ses=SES):
     import edge_tts
     proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
-    com = edge_tts.Communicate(metin, SES, rate=hiz, boundary="WordBoundary", proxy=proxy)
+    com = edge_tts.Communicate(metin, ses, rate=hiz, boundary="WordBoundary", proxy=proxy)
     kelimeler = []
     with open(mp3, "wb") as f:
         async for c in com.stream():
@@ -118,13 +126,13 @@ def seslendir(metin, hedef, hiz=HIZ):
     os.makedirs(hedef + "_parca", exist_ok=True)
     tum, ofset, liste = [], 0.0, []
     parcalar = parcala(metin)
-    for i, p in enumerate(parcalar):
+    for i, (p, pses) in enumerate(parcalar):
         pm = os.path.join(hedef + "_parca", f"{i:03d}.mp3")
         print(f"  seslendirme {i + 1}/{len(parcalar)}", flush=True)
         beklenen = len(p.split())
         son_kelime = re.sub(r"\W", "", p.split()[-1]).lower()
         for deneme in range(4):
-            k = asyncio.run(_tts_parca(p, pm, hiz))
+            k = asyncio.run(_tts_parca(p, pm, hiz, pses))
             # edge-tts bazen akışı erken keser: son kelime metnin sonuna ulaşmadıysa tekrar dene
             son_ok = bool(k) and re.sub(r"\W", "", k[-1][2]).lower() == son_kelime
             if son_ok and len(k) >= 0.9 * beklenen:
@@ -622,7 +630,7 @@ def tiktok_paylas_oku(mp4, kelimeler):
     """TikTok kapanışında sağdaki paylaş butonunu gösteren, sallanan ok."""
     import kart
     ok = kart.paylas_oku(os.path.join(ORTAK, "_paylas_ok.png"))
-    n = len(KAPANIS.split())
+    n = len((KAPANIS + " " + SON_RICA).split())
     t0 = kelimeler[max(0, len(kelimeler) - n)][0]
     gecici = mp4[:-4] + "_ok.mp4"
     calistir(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", mp4, "-i", ok, "-filter_complex",
@@ -677,8 +685,9 @@ def uret(tur, klasor, sure=None, onek="", ad=None):
     if tur == "youtube":
         W, H, metin = 1920, 1080, open(os.path.join(klasor, "hikaye.txt"), encoding="utf-8").read()
         paragraflar = metin.strip().split("\n\n")
-        giris_kelime = len(paragraflar[0].split())
-        metin = paragraflar[0] + "\n\n" + YT_GIRIS + "\n\n" + "\n\n".join(paragraflar[1:]) + "\n\n" + YT_KAPANIS
+        giris_kelime = len(YT_MERHABA.split()) + len(paragraflar[0].split())
+        metin = (SUNUCU + YT_MERHABA + "\n\n" + paragraflar[0] + "\n\n" + SUNUCU + YT_GIRIS + "\n\n"
+                 + "\n\n".join(paragraflar[1:]) + "\n\n" + SUNUCU + YT_KAPANIS)
         boyut, metin_y = 124, 560
     else:
         W, H = 1080, 1920
@@ -693,7 +702,7 @@ def uret(tur, klasor, sure=None, onek="", ad=None):
         vurgu = {re.sub(r"\W", "", v).lower() for v in re.findall(r"\*([^*\s]+)\*", metin)}
         metin = metin.replace("*", "")
         if KAPANIS not in metin:
-            metin += "\n" + KAPANIS
+            metin += "\n" + SUNUCU + KAPANIS + " " + SON_RICA
         print(f"  ayar: {ayar}, vurgu: {sorted(vurgu)}")
         boyut, metin_y = 104, 960
     if sure:   # test: yaklaşık süreye yetecek kadar metin (≈2.6 kelime/sn)
@@ -725,12 +734,6 @@ def uret(tur, klasor, sure=None, onek="", ad=None):
         k, _ = kart.kart_ciz(baslik, logo_yolu(klasor), W, H, kenar=(110, 45), alt_bosluk=230, baslik_max=100)
         kart_png = os.path.join(klasor, f"_{onek}kart.png")
         k.save(kart_png)
-        kp = os.path.join(klasor, "kapak.txt")   # 1-3 kelimelik kapak sözü (Tarz 2); yoksa eski beyaz kartlı kapak
-        if os.path.exists(kp):
-            kart.kapak_kartli_soz(open(kp, encoding="utf-8").read(), logo_yolu(klasor), varlik(klasor, "minecraft.png"),
-                            os.path.join(klasor, "kapak.jpg"))
-        else:
-            kart.kapak(baslik, logo_yolu(klasor), varlik(klasor, "minecraft.png"), os.path.join(klasor, "kapak.jpg"))
         abone = kart.abone_animasyonu(os.path.join(ORTAK, "_abone.mov"), W, H)
         t_giris = kelimeler[min(giris_kelime, len(kelimeler) - 1)][0]
         t_kapanis = kelimeler[max(0, len(kelimeler) - len(YT_KAPANIS.split()))][0]
@@ -743,6 +746,9 @@ def uret(tur, klasor, sure=None, onek="", ad=None):
             print(f"  TikTok kesim noktası YouTube'da {dk}")
         youtube_kartli(arka, mp3, ass, kart_png, varlik(klasor, "logo.png"), abone,
                        os.path.join(klasor, f"{onek}{ad}.mp4"), W, H, t_giris, t_kapanis, rozet, t_bolum2)
+        # 8 Aralık (kullanıcı): ayrı kapak yok; kapak = videonun başındaki başlık kartı karesi
+        calistir(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", "1.5", "-i", os.path.join(klasor, f"{onek}{ad}.mp4"),
+                  "-frames:v", "1", "-vf", "scale=1280:720", "-q:v", "2", os.path.join(klasor, "kapak.jpg")])
         return
     else:
         v = ayar.get("varyant", int(ad[6:] or 1) - 1)     # tiktok -> 0, tiktok2 -> 1; json ile sabitlenebilir

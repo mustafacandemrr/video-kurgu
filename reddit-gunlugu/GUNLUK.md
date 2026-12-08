@@ -25,6 +25,15 @@ Render kuyruğunda elle onay (_hazir) bekleme adımı olmasın.
 Klipler yoksa (yeni konteyner): `cd oyun && npm install && node kaydet.js <tema> 120 30 ../girdi/oyun_klipler/<tema>.mp4`
 (~20 dk/tema; 4 çekirdekte 2 paralel). Yoksa script eski Minecraft resmine düşer.
 
+## 0d. Ses ve kapak (8 Aralık 2026, kullanıcı kararı)
+- **Hikâyeyi kadın anlatıcı okur** (edge-tts `tr-TR-EmelNeural`; Sultan'da kadın anlatıcı tutuyor). Bundan sonra hikâyeleri
+  **kadın birinci şahıs** anlatıcıyla yaz (ChatGPT'den gelen erkek anlatıcılı bir metin olursa kullanıcıya söyle).
+- **Sunucu = hep aynı erkek ses** (`tr-TR-AhmetNeural`): YouTube başında "Merhaba, ben Mustafa.", abone ricası ve kapanış;
+  kapanışın son cümlesi "Düşüncelerinizi yorumlara yazmayı unutmayın." TikTok'ta hook bozulmasın diye giriş yok; kapanış
+  erkek sesle + aynı yorum ricası. (`uret.py`: `@@` ile başlayan paragraf sunucu sesiyle okunur.)
+- **Ayrı kapak yok:** kapak.jpg = YouTube videosunun 1,5. saniyesindeki kare (oyun arka planı + kart.txt başlık kartı).
+  kapak.txt artık kullanılmıyor; kart.txt'yi kapak başlığı olarak iyi yaz (iki kısa cümle + "…").
+
 ## 1. Araştır: ne izleniyor?
 Amaç: bugünün hikayesini, şu an en çok izlenen tema ve kanca kalıplarına göre seçmek. 10-15 dakikayı geçirme.
 
