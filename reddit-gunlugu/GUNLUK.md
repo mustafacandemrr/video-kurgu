@@ -26,6 +26,7 @@ Klipler yoksa (yeni konteyner): `cd oyun && npm install && node kaydet.js <tema>
 (~20 dk/tema; 4 çekirdekte 2 paralel). Yoksa script eski Minecraft resmine düşer.
 
 ## 0d. Ses ve kapak (8 Aralık 2026, kullanıcı kararı)
+- **Uzunluk (9 Aralık): kadın sesle hikâye.txt EN AZ 3.450 kelime olsun** (3.205 kelime +5% hızda 29:49 kaldı).
 - **Hikâyeyi kadın anlatıcı okur** (edge-tts `tr-TR-EmelNeural`; Sultan'da kadın anlatıcı tutuyor). Bundan sonra hikâyeleri
   **kadın birinci şahıs** anlatıcıyla yaz (ChatGPT'den gelen erkek anlatıcılı bir metin olursa kullanıcıya söyle).
 - **Sunucu = hep aynı erkek ses** (`tr-TR-AhmetNeural`): YouTube başında "Merhaba, ben Mustafa.", abone ricası ve kapanış;

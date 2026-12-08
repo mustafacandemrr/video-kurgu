@@ -43,7 +43,7 @@ SES_SUNUCU = "tr-TR-AhmetNeural"  # giriş/kapanış hep aynı erkek ses: "Merha
 SUNUCU = "@@"                     # paragraf bu işaretle başlıyorsa SES_SUNUCU ile okunur
 YT_MERHABA = "Merhaba, ben Mustafa."
 SON_RICA = "Düşüncelerinizi yorumlara yazmayı unutmayın."
-HIZ = "+5%"           # YouTube (8 Aralık: kadın ses %5 daha hızlı, 30 dk için +10%→+5%)
+HIZ = "+0%"           # YouTube (9 Aralık: kadın ses daha hızlı; +5%te 3205 kelime = 29:49 çıktı)
 HIZ_TIKTOK = "+20%"   # TikTok: rakip (@emirreddit) ~5,5 hece/sn konuşuyor
 BOSLUK_TIKTOK = 0.10  # TikTok: kelimeler arası en uzun sessizlik (sn); rakipte 0,25 sn üstü duraklama yok
 KIRMIZI = "&H002A1AFF&"          # #FF1A2A, rakip altyazı rengi (BGR)
