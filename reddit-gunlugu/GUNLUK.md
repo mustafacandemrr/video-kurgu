@@ -408,6 +408,10 @@ YouTube: @sultanreddit, @zenginreddit, @emirreddit (Emir YouTube'a İngilizce ba
   23. ✅ (06.12) Sultan YT 21 B — "Çocukken yanımıza yeni evli bir çift taşındı. Annem ve babam sıcakkanlı…" → karşı komşu, felçli baba
   24. ✅ (07.12) Sultan YT 17 B — "Erkek kardeşim bana mesaj attı: bu yılki tatilde senin için yer yok…" (yılbaşına uyarla)
   25. ✅ (08.12) Sultan YT 19 B — "Düğünümüzden üç ay önce… evlatlık kız kardeşimle evlilik cüzdanı…"
+  26. ✅ (09.12) Sultan YT 38 B — "Kocam, en yakın arkadaşımı hamile bıraktığını annesine Korece anlattı…" → Almancı aile
+  27. Sultan YT 21 B — "Kız kardeşim düğünümden kocamı çaldı ve hamile kaldı ama yeni aldığımız eve taşınmaya…"
+  28. Sultan YT 13 B — "Aile barbeküsünde annem: 'Yarın ortadan kaybolsan kimse fark etmez'…"
+  29. Sultan YT 21 B — "En iyi arkadaşım üniversitenin algoritmasıyla beni en büyük düşmanımla eşleştirdi…"
 
 ### TikTok kapanışı (14 Kasım 2026)
 Emir kapanışta izleyiciye "paylaş seçeneğine" bastırıyor (paylaşım TikTok'ta en güçlü sinyal). Bizim kapanış

@@ -24,6 +24,7 @@ Sıra: Pexels -> klipler/ klasöründeki hazır dikey videolar -> Mixkit'in
 sadece doğal 9:16 dikey (en az 1080x1920) klipler kullanılır.
 """
 import argparse
+import time
 import asyncio
 import glob
 import json
@@ -131,8 +132,13 @@ def seslendir(metin, hedef, hiz=HIZ):
         print(f"  seslendirme {i + 1}/{len(parcalar)}", flush=True)
         beklenen = len(p.split())
         son_kelime = re.sub(r"\W", "", p.split()[-1]).lower()
-        for deneme in range(4):
-            k = asyncio.run(_tts_parca(p, pm, hiz, pses))
+        for deneme in range(6):
+            try:
+                k = asyncio.run(_tts_parca(p, pm, hiz, pses))
+            except Exception as e:   # edge-tts bazen "No audio was received" verir: bekle, tekrar dene
+                print(f"    seslendirme hatası ({type(e).__name__}), 5 sn sonra tekrar", flush=True)
+                time.sleep(5)
+                k = []
             # edge-tts bazen akışı erken keser: son kelime metnin sonuna ulaşmadıysa tekrar dene
             son_ok = bool(k) and re.sub(r"\W", "", k[-1][2]).lower() == son_kelime
             if son_ok and len(k) >= 0.9 * beklenen:
