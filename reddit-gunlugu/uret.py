@@ -428,7 +428,7 @@ def _klip_indir(i, kdir):
         return None
 
 
-def satisfying_arka_plan(cikti, varyant=0, kategoriler="karisik", toplam_sn=420, hizli=False):
+def satisfying_arka_plan(cikti, varyant=0, kategoriler="karisik", toplam_sn=420, hizli=False, W=1080, H=1920):
     """Kategori bazlı sahneler: her sahne tek kategoriden 30-60 sn, klipler bütün halinde; 1080x1920, sessiz.
     kategoriler: "karisik" (hepsi dönüşümlü) ya da ["sac", "pasta", ...]. varyant: farklı sıra."""
     if os.path.exists(cikti):
@@ -458,11 +458,14 @@ def satisfying_arka_plan(cikti, varyant=0, kategoriler="karisik", toplam_sn=420,
             w, h = map(int, subprocess.check_output(
                 ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                  "-of", "csv=p=0", k]).decode().strip().split(",")[:2])
-            vf = "scale=1080:1920" if h > w else "scale=-2:1920,crop=1080:1920"
+            if W < H:   # dikey (TikTok)
+                vf = "scale=1080:1920" if h > w else "scale=-2:1920,crop=1080:1920"
+            else:       # yatay (YouTube, 10 Aralık)
+                vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
             uz = max(3.0, min(UZUN_KLIP_SN, sure_olc(k) - 0.5, SAHNE_SN[1] - sahne))
             if hizli:
                 uz = min(uz, rnd.uniform(3.0, 5.0))
-            g = os.path.join(kdir, f"_parca{n:03d}.mp4")
+            g = os.path.join(kdir, f"_parca{W}_{n:03d}.mp4")
             calistir(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", "0.2", "-t", f"{uz:.2f}", "-i", k, "-an",
                       "-vf", f"{vf},fps={FPS},setsar=1,format=yuv420p",
                       "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", g])
@@ -473,7 +476,7 @@ def satisfying_arka_plan(cikti, varyant=0, kategoriler="karisik", toplam_sn=420,
                 break
         toplam += sahne
         print(f"  sahne {a}: {sahne:.0f} sn (toplam {toplam:.0f})", flush=True)
-    lst = os.path.join(kdir, "_liste.txt")
+    lst = os.path.join(kdir, f"_liste{W}.txt")
     with open(lst, "w") as f:
         f.writelines(f"file '{os.path.abspath(x)}'\n" for x in gecici)
     calistir(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", cikti])
@@ -538,29 +541,41 @@ def youtube_hareketli_arka_plan(resim, cikti, W=1920, H=1080, sure=60):
 OYUN_TEMALAR = ["yaz", "gun", "kar", "col", "gece"]
 
 
+YT_SAT_KATEGORI = ["slime", "sabun", "pasta", "el_sanati", "yemek"]
+
+
 def youtube_oyun_arka_plan(klasor, cikti, W=1920, H=1080):
-    """6 Aralık: arka plan = kendi ürettiğimiz özgün blok-dünyası oyun görüntüsü (oyun/sahne.html, telifsiz).
-    girdi/oyun_klipler/<tema>.mp4 (2 dk, dikişsiz döngü). Tema sırası bölüm tarihine göre döner, böylece her video
-    farklı temayla başlar ve 2 dakikada bir tema değişir. Klipler yoksa None döner (eski Minecraft resmi kullanılır).
-    Klipleri üretmek: cd oyun && npm install && node kaydet.js <tema> 120 30 ../girdi/oyun_klipler/<tema>.mp4"""
+    """10 Aralık (kullanıcı: "arkasına oyun videosu veya slime videosu koy"): 2 dk oyun (kendi blok dünyamız,
+    girdi/oyun_klipler/<tema>.mp4) ile 2 dk slime/satisfying (lisanslı Mixkit, yatay) dönüşümlü. Tema ve klip sırası
+    bölüm adına göre değişir. Oyun klipleri yoksa sadece satisfying kullanılır."""
+    import hashlib
+    h = int(hashlib.md5(os.path.basename(os.path.normpath(klasor)).encode()).hexdigest(), 16) % 4
+    cikti = os.path.join(ORTAK, f"_youtube_karma_{h}.mp4")   # 4 hazır versiyon, bölümler arasında döner
     if os.path.exists(cikti):
         return cikti
     kd = os.path.join(ORTAK, "oyun_klipler")
     var = [t for t in OYUN_TEMALAR if os.path.exists(os.path.join(kd, f"{t}.mp4"))]
-    if not var:
-        print("  UYARI: oyun klipleri yok, eski Minecraft arka planı kullanılıyor")
-        return None
-    import hashlib
-    k = int(hashlib.md5(os.path.basename(os.path.normpath(klasor)).encode()).hexdigest(), 16) % len(var)
-    sira = var[k:] + var[:k]
-    print(f"  oyun arka planı sırası: {sira}")
-    girdiler, fc = [], ""
-    for i, t in enumerate(sira):
-        girdiler += ["-i", os.path.join(kd, f"{t}.mp4")]
-        fc += f"[{i}:v]scale={W}:{H}:flags=bicubic,setsar=1,fps={FPS}[v{i}];"
-    fc += "".join(f"[v{i}]" for i in range(len(sira))) + f"concat=n={len(sira)}:v=1:a=0,eq=saturation=1.25,drawbox=c=black@0.32:t=fill,format=yuv420p[v]"
-    calistir(["ffmpeg", "-nostdin", "-v", "error", "-y", *girdiler, "-filter_complex", fc, "-map", "[v]",
-              "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", cikti])
+    k = h % len(var) if var else 0
+    oyun = [os.path.join(kd, f"{t}.mp4") for t in (var[k:] + var[:k])]
+    sat = satisfying_arka_plan(os.path.join(ORTAK, f"_youtube_sat_{h}.mp4"), varyant=h,
+                               kategoriler=YT_SAT_KATEGORI, toplam_sn=600, W=W, H=H)
+    parca = 120
+    vf = f"scale={W}:{H},setsar=1,fps={FPS},eq=saturation=1.15,drawbox=c=black@0.32:t=fill,format=yuv420p"
+    gecici = []
+    for i in range(max(5, len(oyun))):        # parça parça kes (tek filtre grafiği bellek taşırıyordu)
+        kaynaklar = ([(oyun[i], 0)] if i < len(oyun) else []) + [(sat, (i * parca) % 600)]
+        for j, (src, bas) in enumerate(kaynaklar):
+            g = cikti[:-4] + f"_p{i:02d}{j}.mp4"
+            calistir(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(bas), "-t", str(parca), "-i", src,
+                      "-an", "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", g])
+            gecici.append(g)
+    print(f"  arka plan: oyun {[os.path.basename(o)[:-4] for o in oyun]} + slime/satisfying, 2 dk dönüşümlü")
+    lst = cikti[:-4] + "_liste.txt"
+    with open(lst, "w") as f:
+        f.writelines(f"file '{os.path.abspath(x)}'\n" for x in gecici)
+    calistir(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", cikti])
+    for g in gecici:
+        os.remove(g)
     return cikti
 
 

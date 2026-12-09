@@ -35,6 +35,10 @@ Klipler yoksa (yeni konteyner): `cd oyun && npm install && node kaydet.js <tema>
 - **Ayrı kapak yok:** kapak.jpg = YouTube videosunun 1,5. saniyesindeki kare (oyun arka planı + kart.txt başlık kartı).
   kapak.txt artık kullanılmıyor; kart.txt'yi kapak başlığı olarak iyi yaz (iki kısa cümle + "…").
 
+## 0e. YouTube arka planı = oyun + slime dönüşümlü (10 Aralık 2026, kullanıcı: "arkasına oyun videosu veya slime videosu koy")
+2 dk kendi oyun klibimiz (girdi/oyun_klipler) ↔ 2 dk slime/sabun/pasta/el sanatı/yemek (lisanslı Mixkit, yatay kırpılmış).
+4 hazır versiyon `girdi/_youtube_karma_{0-3}.mp4` (bölüm adına göre seçilir; yoksa ilk kullanımda ~10 dk'da üretilir).
+
 ## 1. Araştır: ne izleniyor?
 Amaç: bugünün hikayesini, şu an en çok izlenen tema ve kanca kalıplarına göre seçmek. 10-15 dakikayı geçirme.
 
