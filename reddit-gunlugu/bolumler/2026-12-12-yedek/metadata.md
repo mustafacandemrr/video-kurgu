@@ -8,7 +8,7 @@ Altı Yıllık Sevgilime Hamile Olduğumu Söyleyecektim. Sonra Bana "Yedek Plan
 Altı yıl boyunca sevgilimle evlenmeyi bekledim. Her yıl başka bir bahane vardı. Annesinin altmışıncı doğum gününde ona hamile olduğumu söyleyecektim; test çantamdaydı. Mutfaktan çıkmadan önce, ailesine gülerek şunu söylediğini duydum: “Gamze'yle mi evleneceğim? Anne, o benim yedek planım.” Herkes güldü. Ben de testi çantamın en dibine koydum ve pastayı masaya taşıdım.
 
 00:00 Hikaye başlıyor
-??:?? 2. bölüm
+06:34 2. bölüm
 
 Sence doğru olanı mı yaptım? Yorumlara yaz.
 
@@ -31,7 +31,7 @@ altı yıllık sevgilime hamile olduğumu söyleyecektim. sonra ailesine gülere
 altı yıllık sevgilime hamile olduğumu söyleyecektim. sonra ailesine gülerek şunu dediğini duydum: gamze benim yedek planım... 🛑 hikâyenin 2. bölümü profilimdeki bağlantıda veya youtube'da “redditgunluguplus” kanalını aratarak bulabilirsiniz. 🛑 #redditturkiye
 
 ## TikTok sabitlenmiş yorum (üçüne de)
-2. bölüm youtube'da: redditgunluguplus kanalında "sevgilim bana yedek plan dedi" videosu, dakika ??:?? 👆
+2. bölüm youtube'da: redditgunluguplus kanalında "sevgilim bana yedek plan dedi" videosu, dakika 06:34 👆
 
 ## Yüklerken
 - TikTok profil bağlantısını bu YouTube videosuna çevir.
