@@ -39,6 +39,13 @@ Klipler yoksa (yeni konteyner): `cd oyun && npm install && node kaydet.js <tema>
 2 dk kendi oyun klibimiz (girdi/oyun_klipler) ↔ 2 dk slime/sabun/pasta/el sanatı/yemek (lisanslı Mixkit, yatay kırpılmış).
 4 hazır versiyon `girdi/_youtube_karma_{0-3}.mp4` (bölüm adına göre seçilir; yoksa ilk kullanımda ~10 dk'da üretilir).
 
+## 0f. Yeni konteyner / metadata (11 Aralık 2026)
+Konteyner sıfırlanırsa /tmp ve girdi/ altındaki indirilmiş/üretilmiş her şey gider. Kurulum:
+`pip install --break-system-packages edge-tts numpy yt-dlp pillow` ve `cd oyun && npm install`. Mixkit klipleri ilk TikTok
+render'ında kendiliğinden iner (~5 dk). Oyun klipleri yoksa `node kaydet.js yaz 120 30 ../girdi/oyun_klipler/yaz.mp4`.
+**Metadata:** bölüm klasörüne `bolum.json` yaz (alanlar `metadata_yaz.py` başında), sonra
+`python3 metadata_yaz.py bolumler/<klasör>` → metadata.md + tiktok_plan.md (2. bölüm dakikası bolum2.txt'den).
+
 ## 1. Araştır: ne izleniyor?
 Amaç: bugünün hikayesini, şu an en çok izlenen tema ve kanca kalıplarına göre seçmek. 10-15 dakikayı geçirme.
 
@@ -418,6 +425,9 @@ YouTube: @sultanreddit, @zenginreddit, @emirreddit (Emir YouTube'a İngilizce ba
   28. ✅ (10.12) Sultan YT 13 B — "Aile barbeküsünde annem: 'Yarın ortadan kaybolsan kimse fark etmez'…"
   29. Sultan YT 21 B — "En iyi arkadaşım üniversitenin algoritmasıyla beni en büyük düşmanımla eşleştirdi…"
   30. ✅ (11.12) Sultan YT 14 B — "On yedi yaşındaki kızımı çok genç diye kız kardeşimin düğününden men ettiler…" → gizli evlat edinme
+  31. ✅ (12.12) Sultan YT 14 B — "Altı yıllık erkek arkadaşım evlenmeyi reddediyordu ve bunu ailesiyle dalga geçerek konuşuyordu" → yedek plan, hamilelik
+  32. Sultan YT 19 B — "Kocam gülümseyerek bana kahvemi uzattı, fincanımdaki zehrin tadını tanıdığımı bilmeden…"
+  33. Sultan YT 10 B — "Kardeşim iş buldu ve ertesi gün annem babam beni asalak diyerek evden kovdu. Ama bilmiyorlardı…"
 
 ### TikTok kapanışı (14 Kasım 2026)
 Emir kapanışta izleyiciye "paylaş seçeneğine" bastırıyor (paylaşım TikTok'ta en güçlü sinyal). Bizim kapanış
