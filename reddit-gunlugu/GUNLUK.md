@@ -426,7 +426,7 @@ YouTube: @sultanreddit, @zenginreddit, @emirreddit (Emir YouTube'a İngilizce ba
   29. Sultan YT 21 B — "En iyi arkadaşım üniversitenin algoritmasıyla beni en büyük düşmanımla eşleştirdi…"
   30. ✅ (11.12) Sultan YT 14 B — "On yedi yaşındaki kızımı çok genç diye kız kardeşimin düğününden men ettiler…" → gizli evlat edinme
   31. ✅ (12.12) Sultan YT 14 B — "Altı yıllık erkek arkadaşım evlenmeyi reddediyordu ve bunu ailesiyle dalga geçerek konuşuyordu" → yedek plan, hamilelik
-  32. Sultan YT 19 B — "Kocam gülümseyerek bana kahvemi uzattı, fincanımdaki zehrin tadını tanıdığımı bilmeden…"
+  32. ✅ (13.12) Sultan YT 19 B — "Kocam gülümseyerek bana kahvemi uzattı, fincanımdaki zehrin tadını tanıdığımı bilmeden…" → eczacı, uyuşturulan kahve, babanın ölümü
   33. Sultan YT 10 B — "Kardeşim iş buldu ve ertesi gün annem babam beni asalak diyerek evden kovdu. Ama bilmiyorlardı…"
 
 ### TikTok kapanışı (14 Kasım 2026)
