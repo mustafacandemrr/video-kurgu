@@ -8,7 +8,7 @@ Kocam Her Sabah Gülümseyerek Kahvemi Uzatıyordu. Bir Sabah O Acı Tadı Tanı
 Yedi yıl boyunca kocam her sabah kahvemi yaptı ve gülümseyerek elime verdi. Son altı ayda unutkan, yorgun bir kadına dönüştüm; herkes 'babası gibi oluyor' dedi. Bir sabah ilk yudumda o acı tadı tanıdım. Ben eczacıyım. O tadı, babamın son aylarında kocamın ona götürdüğü çaydan biliyordum. Fincanı bitirmiş gibi yaptım ve hayatımın en uzun oyununu oynamaya başladım.
 
 00:00 Hikaye başlıyor
-??:?? 2. bölüm
+05:42 2. bölüm
 
 Sence doğru olanı mı yaptım? Yorumlara yaz.
 
@@ -31,7 +31,7 @@ kocam her sabah gülümseyerek kahvemi uzatıyordu. bir sabah ilk yudumda o acı
 kocam her sabah gülümseyerek kahvemi uzatıyordu. bir sabah ilk yudumda o acı tadı tanıdım. babamın son aylarında içtiği tattı... 🛑 hikâyenin 2. bölümü profilimdeki bağlantıda veya youtube'da “redditgunluguplus” kanalını aratarak bulabilirsiniz. 🛑 #redditturkiye
 
 ## TikTok sabitlenmiş yorum (üçüne de)
-2. bölüm youtube'da: redditgunluguplus kanalında "kocamın kahvesi" videosu, dakika ??:?? 👆
+2. bölüm youtube'da: redditgunluguplus kanalında "kocamın kahvesi" videosu, dakika 05:42 👆
 
 ## Yüklerken
 - TikTok profil bağlantısını bu YouTube videosuna çevir.
