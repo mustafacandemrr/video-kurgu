@@ -8,7 +8,7 @@ En Yakın Arkadaşım Beni Yurtta Lisedeki Düşmanımla Aynı Odaya Koydu. "Sis
 On iki yıllık en yakın arkadaşım yurt müdürlüğünde çalışıyordu. Beni, lisede annemin hastalığını yazdığım defteri bütün okula yaydığına inandığım kızla aynı odaya koydu. "Sistem yaptı," dedi. Bir ay sonra kaybolan bileziğimi o kızın çekmecesinde buldum. Ve o kız bana bir soru sordu: "Seni benimle kim eşleştirdi?"
 
 00:00 Hikaye başlıyor
-??:?? 2. bölüm
+08:33 2. bölüm
 
 Sence doğru olanı mı yaptım? Yorumlara yaz.
 
@@ -31,7 +31,7 @@ en yakın arkadaşım, üniversite yurdunda beni lisedeki en büyük düşmanım
 en yakın arkadaşım, üniversite yurdunda beni lisedeki en büyük düşmanımla aynı odaya koydu. sistem yaptı dedi... 🛑 hikâyenin 2. bölümü profilimdeki bağlantıda veya youtube'da “redditgunluguplus” kanalını aratarak bulabilirsiniz. 🛑 #redditturkiye
 
 ## TikTok sabitlenmiş yorum (üçüne de)
-2. bölüm youtube'da: redditgunluguplus kanalında "arkadaşım beni düşmanımla eşleştirdi" videosu, dakika ??:?? 👆
+2. bölüm youtube'da: redditgunluguplus kanalında "arkadaşım beni düşmanımla eşleştirdi" videosu, dakika 08:33 👆
 
 ## Yüklerken
 - TikTok profil bağlantısını bu YouTube videosuna çevir.
