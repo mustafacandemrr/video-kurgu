@@ -423,7 +423,7 @@ YouTube: @sultanreddit, @zenginreddit, @emirreddit (Emir YouTube'a İngilizce ba
   26. ✅ (09.12) Sultan YT 38 B — "Kocam, en yakın arkadaşımı hamile bıraktığını annesine Korece anlattı…" → Almancı aile
   27. Sultan YT 21 B — "Kız kardeşim düğünümden kocamı çaldı ve hamile kaldı ama yeni aldığımız eve taşınmaya…"
   28. ✅ (10.12) Sultan YT 13 B — "Aile barbeküsünde annem: 'Yarın ortadan kaybolsan kimse fark etmez'…"
-  29. Sultan YT 21 B — "En iyi arkadaşım üniversitenin algoritmasıyla beni en büyük düşmanımla eşleştirdi…"
+  29. ✅ (14.12) Sultan YT 21 B — "En iyi arkadaşım üniversitenin algoritmasıyla beni en büyük düşmanımla eşleştirdi…" → yurt odası, lise defteri, bilezik
   30. ✅ (11.12) Sultan YT 14 B — "On yedi yaşındaki kızımı çok genç diye kız kardeşimin düğününden men ettiler…" → gizli evlat edinme
   31. ✅ (12.12) Sultan YT 14 B — "Altı yıllık erkek arkadaşım evlenmeyi reddediyordu ve bunu ailesiyle dalga geçerek konuşuyordu" → yedek plan, hamilelik
   32. ✅ (13.12) Sultan YT 19 B — "Kocam gülümseyerek bana kahvemi uzattı, fincanımdaki zehrin tadını tanıdığımı bilmeden…" → eczacı, uyuşturulan kahve, babanın ölümü
