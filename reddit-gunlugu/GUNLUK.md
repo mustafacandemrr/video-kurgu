@@ -427,7 +427,7 @@ YouTube: @sultanreddit, @zenginreddit, @emirreddit (Emir YouTube'a İngilizce ba
   30. ✅ (11.12) Sultan YT 14 B — "On yedi yaşındaki kızımı çok genç diye kız kardeşimin düğününden men ettiler…" → gizli evlat edinme
   31. ✅ (12.12) Sultan YT 14 B — "Altı yıllık erkek arkadaşım evlenmeyi reddediyordu ve bunu ailesiyle dalga geçerek konuşuyordu" → yedek plan, hamilelik
   32. ✅ (13.12) Sultan YT 19 B — "Kocam gülümseyerek bana kahvemi uzattı, fincanımdaki zehrin tadını tanıdığımı bilmeden…" → eczacı, uyuşturulan kahve, babanın ölümü
-  33. Sultan YT 10 B — "Kardeşim iş buldu ve ertesi gün annem babam beni asalak diyerek evden kovdu. Ama bilmiyorlardı…"
+  33. ✅ (15.12) Sultan YT 10 B — "Kardeşim iş buldu ve ertesi gün annem babam beni asalak diyerek evden kovdu. Ama bilmiyorlardı…" → tapu kızın adına, gizli kredi, oyun çevirmeni
 
 ### TikTok kapanışı (14 Kasım 2026)
 Emir kapanışta izleyiciye "paylaş seçeneğine" bastırıyor (paylaşım TikTok'ta en güçlü sinyal). Bizim kapanış
