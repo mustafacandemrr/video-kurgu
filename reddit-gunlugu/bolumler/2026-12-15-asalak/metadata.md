@@ -8,7 +8,7 @@ Kardeşim Bankada İşe Başladı. Ertesi Sabah Annem Bana "Asalak" Dedi ve Vali
 Annemin gözünde ben odasında oyun oynayan, iş tutturamamış kızdım. Kardeşim bir bankada işe başladığı akşam annem onun için kadeh kaldırdı. Ertesi sabah bana "Artık bu evde asalak besleyemeyiz" dedi ve valizimi kapının önüne koydu. Babam pencereden dışarı baktı, hiçbir şey söylemedi. Ben de söylemedim. Ama kapıdan çıkarken anahtarımı masaya bırakmadım. Çünkü bilmedikleri bir şey vardı.
 
 00:00 Hikaye başlıyor
-??:?? 2. bölüm
+07:20 2. bölüm
 
 Sence doğru olanı mı yaptım? Yorumlara yaz.
 
@@ -31,7 +31,7 @@ kardeşim bir bankada işe başladı. ertesi sabah annem bana artık bu evde asa
 kardeşim bir bankada işe başladı. ertesi sabah annem bana artık bu evde asalak besleyemeyiz dedi ve valizimi kapının önüne koydu... 🛑 hikâyenin 2. bölümü profilimdeki bağlantıda veya youtube'da “redditgunluguplus” kanalını aratarak bulabilirsiniz. 🛑 #redditturkiye
 
 ## TikTok sabitlenmiş yorum (üçüne de)
-2. bölüm youtube'da: redditgunluguplus kanalında "annem bana asalak dedi" videosu, dakika ??:?? 👆
+2. bölüm youtube'da: redditgunluguplus kanalında "annem bana asalak dedi" videosu, dakika 07:20 👆
 
 ## Yüklerken
 - TikTok profil bağlantısını bu YouTube videosuna çevir.
