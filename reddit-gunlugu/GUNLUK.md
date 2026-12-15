@@ -421,13 +421,20 @@ YouTube: @sultanreddit, @zenginreddit, @emirreddit (Emir YouTube'a İngilizce ba
   24. ✅ (07.12) Sultan YT 17 B — "Erkek kardeşim bana mesaj attı: bu yılki tatilde senin için yer yok…" (yılbaşına uyarla)
   25. ✅ (08.12) Sultan YT 19 B — "Düğünümüzden üç ay önce… evlatlık kız kardeşimle evlilik cüzdanı…"
   26. ✅ (09.12) Sultan YT 38 B — "Kocam, en yakın arkadaşımı hamile bıraktığını annesine Korece anlattı…" → Almancı aile
-  27. Sultan YT 21 B — "Kız kardeşim düğünümden kocamı çaldı ve hamile kaldı ama yeni aldığımız eve taşınmaya…"
+  27. ✅ (16.12) Sultan YT 21 B — "Kız kardeşim düğünümden kocamı çaldı ve hamile kaldı ama yeni aldığımız eve taşınmaya…"
   28. ✅ (10.12) Sultan YT 13 B — "Aile barbeküsünde annem: 'Yarın ortadan kaybolsan kimse fark etmez'…"
   29. ✅ (14.12) Sultan YT 21 B — "En iyi arkadaşım üniversitenin algoritmasıyla beni en büyük düşmanımla eşleştirdi…" → yurt odası, lise defteri, bilezik
   30. ✅ (11.12) Sultan YT 14 B — "On yedi yaşındaki kızımı çok genç diye kız kardeşimin düğününden men ettiler…" → gizli evlat edinme
   31. ✅ (12.12) Sultan YT 14 B — "Altı yıllık erkek arkadaşım evlenmeyi reddediyordu ve bunu ailesiyle dalga geçerek konuşuyordu" → yedek plan, hamilelik
   32. ✅ (13.12) Sultan YT 19 B — "Kocam gülümseyerek bana kahvemi uzattı, fincanımdaki zehrin tadını tanıdığımı bilmeden…" → eczacı, uyuşturulan kahve, babanın ölümü
   33. ✅ (15.12) Sultan YT 10 B — "Kardeşim iş buldu ve ertesi gün annem babam beni asalak diyerek evden kovdu. Ama bilmiyorlardı…" → tapu kızın adına, gizli kredi, oyun çevirmeni
+  — Liste bitti (15.12). Aşağıdakiler kendi özgün fikirlerim, hipotez; tutup tutmadığını izlenmeyle doğrula:
+  34. "Kayınvalidem düğünümde 'gelinim değil, hizmetçimiz' dedi. Bir yıl sonra o evin faturaları kimin adına çıktı?" (aile/gelin)
+  35. "Babam vasiyetinde her şeyi ağabeyime bıraktı. Avukat son sayfayı okuyunca ağabeyim ayağa kalktı…" (miras)
+  36. "Nişanlım düğün davetiyesine annemin adını yazdırmadı. Sebebini düğünden bir hafta önce öğrendim." (nişan/aile sırrı)
+  37. "Komşumuz on yıl boyunca kızımın doğum gününe hediye bıraktı. Kim olduğunu öğrendiğimde…" (gizem/sıcak)
+  38. "Patronum terfimi, kendi yeğenine verdi. Yeğeni ilk toplantıda benim hazırladığım sunumu okudu…" (iş yeri)
+  39. "Annem otuz yıl 'baban bizi terk etti' dedi. Bir mektup kutusunda babamın her ay yazdığı mektupları buldum." (aile sırrı)
 
 ### TikTok kapanışı (14 Kasım 2026)
 Emir kapanışta izleyiciye "paylaş seçeneğine" bastırıyor (paylaşım TikTok'ta en güçlü sinyal). Bizim kapanış
